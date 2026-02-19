@@ -24,7 +24,7 @@ class SpJm(ShowBase):
         self.createObject("other", [0, 0, 0], 75, "Space Station/SpaceStation1_Dif2.png", "Space Station/spaceStation.x")
 
         # Creates Spaceship/Player
-        self.createObject("other", [-1050, -212, -700], 75, "Spaceships/spacejet_c.png", "Spaceships/Dumbledore.x")
+        self.createObject("other", [-1050, -212, -700], 75, "Spaceships/spacejet_C.png", "Spaceships/Dumbledore.x")
 
 
     def createPlanet(self, pos: list, scale: int, texture: str):
