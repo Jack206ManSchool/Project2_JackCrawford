@@ -1,16 +1,16 @@
 from direct.showbase.ShowBase import ShowBase
 from panda3d.core import SamplerState
 
+import DefensePaths as defensePaths
+import SpaceJamClasses as spaceJamClasses
+
 class SpJm(ShowBase):
 
     def __init__(self):
         ShowBase.__init__(self)
 
-        # Creates a Dictionary to place added nodes
-        self.objects = {"planets": [], "other": []}
-
-        # Creates Skybox
-        self.createObject("other", [0, 0, 0], 15000, "Universe/Universe.png", "Universe/Universe.x")
+        # Creates Skybox / Universe
+        spaceJamClasses.Universe(self.loader, "Assets/Universe/Universe.x", self.render, "Universe", "Assets/Universe/Universe.png", {0, 0, 0}, 15000)
 
         # Creates Planets 1-6
         self.createPlanet([5000, 0, 0], 350, "Planet1.png")
@@ -25,6 +25,25 @@ class SpJm(ShowBase):
 
         # Creates Spaceship/Player
         self.createObject("other", [-1050, -212, -700], 75, "Spaceships/spacejet_C.png", "Spaceships/Dumbledore.x")
+
+        fullCycle = 60
+
+        for j in range(fullCycle):
+            spaceJamClasses.Drone.droneCount += 1
+            
+            #self.drawBaseballSeams(self.Planet1, nickName)
+            #self.drawCloudDefense(self.SpaceStation1, nickName, j, fullCycle, 2)
+
+
+    def drawBaseballSeams(self, centralObject, droneName, step, numSeams, radius = 1):
+        unitVec = defensePaths.BaseballSeams(step, numSeams, B = 0.4)
+        unitVec.normalize()
+        position = unitVec * radius
+
+    def drawCloudDefense(self, centralObject, droneName):
+        unitVec = defensePaths.Cloud()
+        unitVec.normalize()
+
 
 
     def createPlanet(self, pos: list, scale: int, texture: str):
