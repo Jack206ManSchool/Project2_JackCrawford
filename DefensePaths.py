@@ -3,6 +3,7 @@ from panda3d.core import Vec3
 from panda3d.core import *
 
 def Cloud(radius = 1):
+    """Calculates Positions for Cloud Formations"""
     x = 2 * random.random() - 1
     y = 2 * random.random() - 1
     z = 2 * random.random() - 1
@@ -12,6 +13,7 @@ def Cloud(radius = 1):
     return unitVec * radius
 
 def BaseballSeams(step, numSeams, B, F = 1):
+    """Calculates Positions for Baseball Seam Formations"""
     time = step / float(numSeams) * 2 * math.pi
 
     F4 = 0
@@ -31,7 +33,9 @@ def BaseballSeams(step, numSeams, B, F = 1):
     return Vec3(x, y, z)
 
 def Circle(step, numSeams, axis):
+    """Calculates Positions for Circle Formations"""
     time = step / float(numSeams) * 2 * math.pi
+    # Checks what axis create on based on "axis" parameter
     if axis == 'X':
         return Vec3(0.0 * math.tan(time), 50.0 * math.cos(time), 50.0 * math.sin(time))
     elif axis == 'Y':
