@@ -24,7 +24,7 @@ class Object(ShowBase):
         self.modelNode.setName(nodeName)
 
         # Loads texture from Assets folder
-        tex = self.loader.loadTexture(texPath)
+        tex = loader.loadTexture(texPath)
         # Disables texture filtering (for that low-res look!)
         tex.setMagfilter(SamplerState.FT_nearest)
         # Sets object Texture to objTex
@@ -60,7 +60,7 @@ class SpaceStation(Object):
 
         super().__init__(loader, modelPath, parentNode, nodeName, texPath, posVec, scaleVec)
 
-class SpaceShip(Object):
+class Spaceship(Object):
 
     def __init__(self, loader: Loader, modelPath: str, parentNode: NodePath, nodeName: str, 
         texPath: str, posVec: Vec3, scaleVec: float):
