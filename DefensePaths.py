@@ -29,3 +29,12 @@ def BaseballSeams(step, numSeams, B, F = 1):
     z = R * zzz / rrr
 
     return Vec3(x, y, z)
+
+def Circle(step, numSeams, axis):
+    time = step / float(numSeams) * 2 * math.pi
+    if axis == 'X':
+        return Vec3(0.0 * math.tan(time), 50.0 * math.cos(time), 50.0 * math.sin(time))
+    elif axis == 'Y':
+        return Vec3(50.0 * math.cos(time), 0.0 * math.tan(time), 50.0 * math.sin(time))
+    elif axis == 'Z':
+        return Vec3(50.0 * math.cos(time), 50.0 * math.sin(time), 0.0 * math.tan(time))
